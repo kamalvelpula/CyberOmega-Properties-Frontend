@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberOmega Properties | Find Your Dream Property</title>
+<meta name="description" content="Explore houses, apartments, plots and commercial properties with CyberOmega Properties. Search properties by location and find your dream property.">
+<meta name="keywords" content="CyberOmega Properties, properties, houses for sale, apartments, open plots, commercial properties, real estate">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#123f32">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyberOmega Properties | Find Your Dream Property">
+<meta property="og:description" content="Discover houses, apartments, plots and commercial properties with CyberOmega Properties.">
+<meta property="og:site_name" content="CyberOmega Properties">
+<!-- SEO + SOCIAL SHARING (replace YOUR-DOMAIN.com with your real domain) -->
+<meta name="author" content="CyberOmega Properties">
+<meta name="geo.region" content="IN-KA">
+<meta name="geo.placename" content="Sindhanur, Karnataka">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CyberOmega Properties - Find Your Dream Property">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CyberOmega Properties | Find Your Dream Property">
+<meta name="twitter:description" content="Discover houses, apartments, plots and commercial properties in Sindhanur, Karnataka.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "RealEstateAgent",
+"name": "CyberOmega Properties",
+"url": "https://YOUR-DOMAIN.com/",
+"logo": "https://YOUR-DOMAIN.com/apple-touch-icon.png",
+"image": "https://YOUR-DOMAIN.com/og-image.png",
+"description": "Explore houses, apartments, plots and commercial properties for sale and rent in Sindhanur, Karnataka.",
+"telephone": "+91-9966378413",
+"email": "kamalnath645@gmail.com",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "H.No. 6-1-1012, Near Noorani Circle, Mahboob Colony",
+"addressLocality": "Sindhanur",
+"addressRegion": "Karnataka",
+"postalCode": "584128",
+"addressCountry": "IN"
+},
+"areaServed": "Sindhanur, Karnataka",
+"sameAs": ["https://www.cyberomegait.in"]
+}
+</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero-3d-canvas {
+display: block;
+width: 100%;
+height: 420px;
+position: relative;
+z-index: 2;
+cursor: grab;
+outline: none;
+}
+.hero-3d-canvas:active { cursor: grabbing; }
+.hero-visual {
+position: relative;
+overflow: visible;
+}
+.hero-image-glow { z-index: 0; }
+.hero-image-caption { z-index: 5; }
+.featured-properties-section {
+background: #f7f9f7;
+}
+.featured-badge {
+background: #d9ad58 !important;
+color: #17251f !important;
+font-weight: 700;
+}
+.featured-properties-section .property-card {
+border: 1px solid rgba(217, 173, 88, 0.35);
+}
+/* WHY CHOOSE US */
+.why-choose-section {
+background: #f7f9f7;
+}
+.why-card {
+height: 100%;
+padding: 30px 24px;
+background: #fff;
+border: 1px solid #e8eee9;
+border-radius: 16px;
+transition: 0.3s ease;
+}
+.why-card:hover {
+transform: translateY(-7px);
+box-shadow: 0 15px 35px rgba(18, 63, 50, 0.10);
+}
+.why-icon {
+width: 58px;
+height: 58px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #eaf2ed;
+color: #123f32;
+border-radius: 14px;
+font-size: 27px;
+margin-bottom: 20px;
+}
+.why-card h5 {
+color: #17251f;
+font-weight: 700;
+margin-bottom: 12px;
+}
+.why-card p {
+color: #68766f;
+margin: 0;
+line-height: 1.7;
+}
+/* TESTIMONIALS */
+.testimonials-section {
+background: #fff;
+}
+.testimonial-card {
+height: 100%;
+padding: 30px;
+border: 1px solid #e8eee9;
+border-radius: 16px;
+background: #fff;
+box-shadow: 0 8px 25px rgba(18, 63, 50, 0.05);
+}
+.testimonial-stars {
+color: #d9ad58;
+font-size: 18px;
+margin-bottom: 18px;
+}
+.testimonial-card p {
+color: #68766f;
+line-height: 1.8;
+}
+.testimonial-card h6 {
+color: #123f32;
+font-weight: 700;
+margin: 0;
+}
+.testimonial-card small {
+color: #89958e;
+}
+/* GOOGLE MAP */
+.map-section {
+background: #f7f9f7;
+}
+.map-frame {
+width: 100%;
+height: 420px;
+border: 0;
+border-radius: 18px;
+}
+/* CONTACT DETAILS */
+.contact-details-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 18px;
+margin-top: 28px;
+}
+.contact-detail-card {
+height: 100%;
+padding: 22px;
+border: 1px solid rgba(217, 173, 88, 0.35);
+border-radius: 14px;
+background: rgba(255, 255, 255, 0.08);
+color: #fff;
+}
+.contact-detail-card i {
+display: inline-flex;
+width: 42px;
+height: 42px;
+align-items: center;
+justify-content: center;
+margin-bottom: 12px;
+border-radius: 12px;
+background: #d9ad58;
+color: #17251f;
+font-size: 20px;
+}
+.contact-detail-card h5 {
+margin-bottom: 8px;
+color: #fff;
+font-weight: 700;
+}
+.contact-detail-card p,
+.contact-detail-card a {
+margin: 0;
+color: rgba(255,255,255,0.85);
+overflow-wrap: anywhere;
+text-decoration: none;
+}
+.contact-detail-card a:hover { color: #d9ad58; }
+@media (max-width: 991px) {
+.hero-3d-canvas { height: 360px; }
+}
+@media (max-width: 767px) {
+.hero-3d-canvas { height: 310px; }
+.map-frame { height: 320px; }
+}
+</style>
+
+<!-- ENHANCEMENTS: dark-mode preload + extra styles (must stay AFTER style.css and the <style> above) -->
+<script>try{if(localStorage.getItem("co-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.documentElement.setAttribute("data-bs-theme","dark")}}catch(e){}</script>
+<link rel="stylesheet" href="enhancements.css">
+<link rel="stylesheet" href="features.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body class="real-estate-page">
+<div class="site-shell">
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg main-navbar">
+<div class="container">
+<a class="navbar-brand brand-logo" href="#home">
+<span class="brand-icon">
+<i class="bi bi-buildings-fill"></i>
+</span>
+<span>CyberOmega<span class="brand-highlight">.</span></span>
+</a>
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+<li class="nav-item"><a class="nav-link" href="#why-choose-us">Why Choose Us</a></li>
+<li class="nav-item"><a class="nav-link" href="#properties">Properties</a></li>
+<li class="nav-item"><a class="nav-link" href="#categories">Explore</a></li>
+<li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+</ul>
+<a href="#post-property" class="btn btn-primary post-nav-btn">
+Get Started <i class="bi bi-arrow-up-right ms-2"></i>
+</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section" id="home">
+<div class="hero-main">
+<div class="hero-background-word">REAL ESTATE</div>
+<div class="hero-content">
+<div class="hero-text">
+<span class="hero-tag">
+<i class="bi bi-house-heart-fill me-2"></i>
+YOUR PROPERTY, YOUR FUTURE
+</span>
+<h1>
+<span class="line">FIND YOUR</span>
+<span class="line hl">PROPERTY</span>
+<span class="line">FOR BETTER</span>
+<span class="line">FUTURE.</span>
+</h1>
+<p>
+Discover exceptional houses, apartments and plots.
+Find a place that feels like home.
+</p>
+<div class="hero-search-mini">
+<i class="bi bi-search"></i>
+<input type="text" id="heroSearchInput"
+placeholder="Search your dream property..."
+aria-label="Search your dream property">
+<a href="#properties" class="hero-search-icon"
+onclick="document.getElementById('searchInput').value = document.getElementById('heroSearchInput').value;">
+<i class="bi bi-arrow-up-right"></i>
+</a>
+</div>
+<div class="hero-cta">
+<a href="#properties" class="btn btn-primary">Explore Properties <i class="bi bi-arrow-right ms-2"></i></a>
+<a href="#post-property" class="btn btn-outline-green">List Your Property</a>
+</div>
+<div class="recent-searches">
+<span>Explore:</span>
+<a href="#categories">Independent Houses</a>
+<a href="#categories">Apartments</a>
+<a href="#categories">Open Plots</a>
+</div>
+<a href="#featured-properties" class="scroll-hint"><span class="mouse"></span>Scroll down</a>
+</div>
+<div class="hero-visual">
+<div class="hero-image-glow"></div>
+<canvas id="hero3dCanvas"
+class="hero-3d-canvas"
+aria-label="Animated 3D model of a modern house">
+</canvas>
+<div class="hero-image-caption">
+<i class="bi bi-stars"></i>
+<span>Discover Better Living</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- HERO SEARCH PANEL -->
+<div class="search-panel">
+<div class="row g-3 align-items-end">
+<div class="col-lg-5 col-md-12">
+<label class="form-label">Search Property</label>
+<div class="search-input-wrapper">
+<i class="bi bi-search"></i>
+<input type="text" id="searchInput"
+class="form-control"
+placeholder="Search house, apartment or area...">
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<label class="form-label">Property Type</label>
+<select id="propertyType" class="form-select">
+<option value="">All Property Types</option>
+<option value="House">Independent Houses</option>
+<option value="Apartment">Apartments</option>
+<option value="Plot">Open Plots</option>
+<option value="Commercial">Commercial</option>
+</select>
+</div>
+<div class="col-lg-2 col-md-6">
+<label class="form-label">Area / Ward</label>
+<select id="areaFilter" class="form-select">
+<option value="">All Areas</option>
+</select>
+</div>
+<div class="col-lg-2 col-md-12">
+<button id="searchBtn" class="btn btn-primary search-btn w-100">
+<i class="bi bi-search me-2"></i>Search
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust-section">
+<div class="container">
+<div class="row text-center g-4">
+<div class="col-6 col-md-3">
+<div class="trust-item">
+<i class="bi bi-house-check"></i>
+<h6>Verified Listings</h6>
+<p>Property information</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="trust-item">
+<i class="bi bi-geo-alt"></i>
+<h6>Location Based</h6>
+<p>Area and ward search</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="trust-item">
+<i class="bi bi-tags"></i>
+<h6>Buy & Rent</h6>
+<p>Multiple listing types</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="trust-item">
+<i class="bi bi-chat-dots"></i>
+<h6>Easy Enquiry</h6>
+<p>Explore property details</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AREAS MARQUEE -->
+<section class="area-marquee" aria-label="Areas we serve">
+<div class="marquee-track" id="areaTrack">
+<span>Sindhanur</span><span>Houses</span><span>Apartments</span><span>Open Plots</span><span>Commercial</span><span>Buy &amp; Rent</span>
+<span>Sindhanur</span><span>Houses</span><span>Apartments</span><span>Open Plots</span><span>Commercial</span><span>Buy &amp; Rent</span>
+</div>
+</section>
+
+<!-- FEATURED PROPERTIES -->
+<section class="featured-properties-section section-padding" id="featured-properties">
+<div class="container">
+<div class="properties-heading">
+<div>
+<span class="section-tag">HANDPICKED FOR YOU</span>
+<h2>FEATURED <span>PROPERTIES.</span></h2>
+</div>
+<div class="properties-heading-right">
+<p>
+Discover our specially featured properties.
+Explore selected homes and find your perfect place.
+</p>
+<a href="#properties" class="properties-link">
+Explore All <i class="bi bi-arrow-right"></i>
+</a>
+</div>
+</div>
+<div class="row g-4" id="featuredAdsContainer">
+<div class="col-12 text-center py-5">
+<div class="spinner-border text-primary"></div>
+<p class="mt-3">Loading featured properties...</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LATEST PROPERTIES -->
+<section class="properties-section section-padding" id="properties">
+<div class="container">
+<div class="properties-heading">
+<div>
+<span class="section-tag">DISCOVER YOUR NEXT HOME</span>
+<h2>DISCOVER THE MOST<br>RECENT <span>PROPERTIES.</span></h2>
+</div>
+<div class="properties-heading-right">
+<p>
+Explore our latest listings featuring stunning homes
+and prime real estate. Find your dream property today!
+</p>
+<a href="#properties" class="properties-link" id="showAllBtn">
+Properties <i class="bi bi-arrow-right"></i>
+</a>
+</div>
+</div>
+<div class="row g-4" id="adsContainer">
+<div class="col-12 text-center py-5">
+<div class="spinner-border text-primary"></div>
+<p class="mt-3">Loading properties...</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section section-padding" id="categories">
+<div class="container">
+<div class="section-heading text-center">
+<span class="section-tag">EXPLORE YOUR OPTIONS</span>
+<h2>FIND YOUR PROPERTY <span>TYPE.</span></h2>
+<p>Explore spaces that match your lifestyle and ambitions.</p>
+</div>
+<div class="row g-4 mt-3">
+<div class="col-6 col-lg-3">
+<a href="#properties" class="category-card"
+onclick="selectPropertyType('House')">
+<div class="category-icon"><i class="bi bi-house-door"></i></div>
+<h5>Independent Houses</h5>
+<p>Explore houses</p>
+<i class="bi bi-arrow-up-right category-arrow"></i>
+</a>
+</div>
+<div class="col-6 col-lg-3">
+<a href="#properties" class="category-card"
+onclick="selectPropertyType('Apartment')">
+<div class="category-icon"><i class="bi bi-buildings"></i></div>
+<h5>Apartments</h5>
+<p>Explore apartments</p>
+<i class="bi bi-arrow-up-right category-arrow"></i>
+</a>
+</div>
+<div class="col-6 col-lg-3">
+<a href="#properties" class="category-card"
+onclick="selectPropertyType('Plot')">
+<div class="category-icon"><i class="bi bi-map"></i></div>
+<h5>Open Plots</h5>
+<p>Explore land</p>
+<i class="bi bi-arrow-up-right category-arrow"></i>
+</a>
+</div>
+<div class="col-6 col-lg-3">
+<a href="#properties" class="category-card"
+onclick="selectPropertyType('Commercial')">
+<div class="category-icon"><i class="bi bi-shop"></i></div>
+<h5>Commercial</h5>
+<p>Explore commercial spaces</p>
+<i class="bi bi-arrow-up-right category-arrow"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section why-choose-section section-padding" id="services">
+<div class="container">
+<div class="section-heading text-center mb-5">
+<span class="section-tag">WHAT WE OFFER</span>
+<h2>COMPLETE PROPERTY <span>SERVICES.</span></h2>
+<p>Everything you need to buy, rent or list a property, in one place.</p>
+</div>
+<div class="row g-4">
+<div class="col-md-6 col-lg-3">
+<a href="#properties" class="service-card">
+<span class="service-num">01</span>
+<div class="service-icon"><i class="bi bi-house-check"></i></div>
+<h5>Buy a Property</h5>
+<p>Browse houses, apartments, plots and commercial spaces for sale across Sindhanur.</p>
+<span class="service-more">Explore <i class="bi bi-arrow-right"></i></span>
+</a>
+</div>
+<div class="col-md-6 col-lg-3">
+<a href="#properties" class="service-card">
+<span class="service-num">02</span>
+<div class="service-icon"><i class="bi bi-key"></i></div>
+<h5>Rent a Property</h5>
+<p>Find homes and shops available for rent, filtered by price, bedrooms and area.</p>
+<span class="service-more">Explore <i class="bi bi-arrow-right"></i></span>
+</a>
+</div>
+<div class="col-md-6 col-lg-3">
+<a href="#post-property" class="service-card">
+<span class="service-num">03</span>
+<div class="service-icon"><i class="bi bi-megaphone"></i></div>
+<h5>List Your Property</h5>
+<p>Submit your property advertisement and reach people searching for their next place.</p>
+<span class="service-more">Post now <i class="bi bi-arrow-right"></i></span>
+</a>
+</div>
+<div class="col-md-6 col-lg-3">
+<a href="#emi" class="service-card">
+<span class="service-num">04</span>
+<div class="service-icon"><i class="bi bi-calculator"></i></div>
+<h5>Home Loan Guidance</h5>
+<p>Estimate your monthly EMI and get help planning your home loan.</p>
+<span class="service-more">Calculate <i class="bi bi-arrow-right"></i></span>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="stats">
+<div class="container">
+<div class="row g-4 text-center">
+<div class="col-6 col-lg-3"><div class="stat-box"><span class="stat-num" id="statListings" data-count="0">0</span><span>Properties Listed</span></div></div>
+<div class="col-6 col-lg-3"><div class="stat-box"><span class="stat-num" id="statAreas" data-count="0">0</span><span>Areas &amp; Wards</span></div></div>
+<div class="col-6 col-lg-3"><div class="stat-box"><span class="stat-num" data-count="4">0</span><span>Property Categories</span></div></div>
+<div class="col-6 col-lg-3"><div class="stat-box"><span class="stat-num" data-count="2" data-suffix="+">0</span><span>Years of Cyber Omega IT</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- POST PROPERTY -->
+<section class="post-property-section section-padding" id="post-property">
+<div class="container">
+<div class="post-property-wrapper">
+<div class="post-property-heading">
+<span class="section-tag">LIST YOUR PROPERTY</span>
+<h2>READY TO SHOWCASE YOUR <span>PROPERTY?</span></h2>
+<p>
+Submit your property advertisement and connect
+with people searching for their next home.
+</p>
+</div>
+<div class="property-form-card">
+<div class="form-card-heading">
+<div>
+<h4><i class="bi bi-house-add me-2"></i>Post Your Property</h4>
+<p>Enter the property details below.</p>
+</div>
+<span class="required-note">* Required fields</span>
+</div>
+<form id="propertyForm">
+<div class="row g-3">
+<div class="col-md-12">
+<label class="form-label">Property Title *</label>
+<input type="text" id="propertyTitle"
+class="form-control"
+placeholder="Example: Beautiful 3 BHK Independent House"
+required>
+</div>
+<div class="col-md-12">
+<label class="form-label">Description</label>
+<textarea id="propertyDescription"
+class="form-control" rows="4"
+placeholder="Describe your property..."></textarea>
+</div>
+<div class="col-md-6">
+<label class="form-label">Property Type *</label>
+<select id="postPropertyType" class="form-select" required>
+<option value="">Select Property Type</option>
+<option value="House">Independent House</option>
+<option value="Apartment">Apartment</option>
+<option value="Plot">Open Plot</option>
+<option value="Commercial">Commercial</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label">Listing Type *</label>
+<select id="listingType" class="form-select" required>
+<option value="">Select Listing Type</option>
+<option value="For Sale">For Sale</option>
+<option value="For Rent">For Rent</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label">Expected Price (₹) *</label>
+<input type="number" id="propertyPrice"
+class="form-control"
+placeholder="Enter expected price"
+min="1" required>
+</div>
+<div class="col-md-6">
+<label class="form-label">Bedrooms</label>
+<input type="number" id="bedrooms"
+class="form-control"
+placeholder="Number of bedrooms" min="0">
+</div>
+<div class="col-md-6">
+<label class="form-label">Property Area (Sq.ft)</label>
+<input type="number" id="areaSqft"
+class="form-control"
+placeholder="Enter area" min="0">
+</div>
+<div class="col-md-6">
+<label class="form-label">Area / Ward *</label>
+<select id="postAreaSelect" class="form-select" required>
+<option value="">Select Area</option>
+</select>
+</div>
+<div class="col-md-12">
+<label class="form-label">Property Image URL</label>
+<input type="url" id="imageUrl"
+class="form-control"
+placeholder="Paste property image URL">
+</div>
+<div class="col-md-12 mt-4">
+<button type="submit" id="submitPropertyBtn"
+class="btn btn-primary submit-property-btn">
+<i class="bi bi-cloud-upload me-2"></i>
+Submit Property Advertisement
+</button>
+</div>
+<div class="col-md-12">
+<div id="formMessage"></div>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section section-padding" id="about">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6">
+<div class="about-image-wrapper">
+<img
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"
+alt="Modern residential property"
+class="about-image">
+<div class="about-image-label">
+<i class="bi bi-buildings-fill"></i>
+<div>
+<strong>CyberOmega</strong>
+<small>Property Advertisements</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="section-heading">
+<span class="section-tag">ABOUT CYBEROMEGA</span>
+<h2>YOUR PROPERTY SEARCH, <span>SIMPLIFIED.</span></h2>
+</div>
+<p class="about-description">
+CyberOmega provides a convenient platform to explore
+property advertisements. Search houses, apartments,
+plots and commercial properties by location and ward.
+</p>
+<div class="about-feature">
+<i class="bi bi-check-circle-fill"></i>
+<span>Explore different property categories</span>
+</div>
+<div class="about-feature">
+<i class="bi bi-check-circle-fill"></i>
+<span>Search by area and ward</span>
+</div>
+<div class="about-feature">
+<i class="bi bi-check-circle-fill"></i>
+<span>Submit property advertisements easily</span>
+</div>
+<a href="#properties" class="btn btn-primary mt-4">
+Explore Properties <i class="bi bi-arrow-right ms-2"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-choose-section section-padding" id="why-choose-us">
+<div class="container">
+<div class="section-heading text-center mb-5">
+<span class="section-tag">WHY CYBEROMEGA</span>
+<h2>WHY CHOOSE <span>US?</span></h2>
+<p>A simple and convenient way to explore property opportunities.</p>
+</div>
+<div class="row g-4">
+<div class="col-md-6 col-lg-3">
+<div class="why-card">
+<div class="why-icon">
+<i class="bi bi-houses"></i>
+</div>
+<h5>Multiple Property Choices</h5>
+<p>Explore independent houses, apartments, open plots and commercial properties in one place.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="why-card">
+<div class="why-icon">
+<i class="bi bi-geo-alt"></i>
+</div>
+<h5>Location-Based Search</h5>
+<p>Find property advertisements by selecting your preferred area and ward.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="why-card">
+<div class="why-icon">
+<i class="bi bi-chat-dots"></i>
+</div>
+<h5>Easy Enquiries</h5>
+<p>Explore property information and connect with property advertisers.</p>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="why-card">
+<div class="why-icon">
+<i class="bi bi-house-add"></i>
+</div>
+<h5>List Your Property</h5>
+<p>Submit your property advertisement and make it available for interested visitors.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CUSTOMER TESTIMONIALS -->
+<section class="testimonials-section section-padding" id="testimonials">
+<div class="container">
+<div class="section-heading text-center mb-5">
+<span class="section-tag">CUSTOMER EXPERIENCES</span>
+<h2>WHAT PEOPLE <span>SAY.</span></h2>
+<p>Experiences and feedback about property discovery.</p>
+</div>
+<div class="reviews-empty">
+<i class="bi bi-chat-heart big"></i>
+<h5>No reviews yet</h5>
+<p>Be the first to share your experience with CyberOmega Properties.</p>
+<a class="btn btn-primary" href="https://wa.me/919966378413?text=Hi%20CyberOmega%2C%20I%20would%20like%20to%20share%20my%20experience." target="_blank" rel="noopener noreferrer">Share your experience <i class="bi bi-arrow-right ms-2"></i></a>
+</div>
+</div>
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="map-section section-padding" id="location">
+<div class="container">
+<div class="section-heading text-center mb-5">
+<span class="section-tag">FIND US</span>
+<h2>OUR <span>LOCATION.</span></h2>
+<p>Explore our location on Google Maps.</p>
+</div>
+<iframe
+class="map-frame"
+src="https://www.google.com/maps?q=H.No.%206-1-1012%2C%20Near%20Noorani%20Circle%2C%20Mahboob%20Colony%2C%20Sindhanur%2C%20Karnataka%20584128&output=embed"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade"
+title="CyberOmega Properties map">
+</iframe>
+</div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="contact-section" id="contact">
+<div class="container">
+<div class="contact-wrapper">
+<div>
+<span class="section-tag">YOUR NEXT CHAPTER STARTS HERE</span>
+<h2>FIND YOUR NEXT PROPERTY TODAY.</h2>
+<p>Explore available properties or advertise your own.</p>
+</div>
+<a href="#post-property" class="btn contact-btn">
+Get Started <i class="bi bi-arrow-right ms-2"></i>
+</a>
+</div>
+<div class="contact-details-grid">
+<div class="contact-detail-card">
+<i class="bi bi-telephone-fill"></i>
+<h5>Call Us</h5>
+<a href="tel:9966378413">9966378413</a>
+</div>
+<div class="contact-detail-card">
+<i class="bi bi-whatsapp"></i>
+<h5>WhatsApp</h5>
+<a href="https://wa.me/919966378413" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+</div>
+<div class="contact-detail-card">
+<i class="bi bi-envelope-fill"></i>
+<h5>Email Us</h5>
+<a href="mailto:kamalnath645@gmail.com">kamalnath645@gmail.com</a>
+</div>
+<div class="contact-detail-card">
+<i class="bi bi-geo-alt-fill"></i>
+<h5>Address</h5>
+<p>H.No. 6-1-1012, Near Noorani Circle, Mahboob Colony, Sindhanur, Karnataka – 584128</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-5">
+<a class="footer-brand" href="#home">
+<i class="bi bi-buildings-fill"></i>
+CyberOmega<span>.</span>
+</a>
+<p class="footer-description">
+A property advertisement platform to discover houses,
+apartments, plots and commercial properties.
+</p>
+<a href="https://www.cyberomegait.in"
+target="_blank" rel="noopener noreferrer"
+class="footer-website">
+<i class="bi bi-globe me-2"></i>www.cyberomegait.in
+</a>
+</div>
+<div class="col-6 col-lg-3">
+<h5>Quick Links</h5>
+<ul class="footer-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#properties">Properties</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#why-choose-us">Why Choose Us</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+<li><a href="#location">Location</a></li>
+</ul>
+</div>
+<div class="col-6 col-lg-4">
+<h5>Property Categories</h5>
+<ul class="footer-links">
+<li><a href="#properties">Independent Houses</a></li>
+<li><a href="#properties">Apartments</a></li>
+<li><a href="#properties">Open Plots</a></li>
+<li><a href="#properties">Commercial Properties</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+© <span id="currentYear"></span> CyberOmega.
+All Rights Reserved.
+</p>
+<p>A product of <a href="https://www.cyberomegait.in" target="_blank" rel="noopener noreferrer">Cyber Omega IT</a></p>
+</div>
+</div>
+</footer>
+</div>
+
+<!-- PROPERTY DETAILS MODAL -->
+<div class="modal fade" id="propertyDetailsModal"
+tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+<div class="modal-content property-details-modal">
+<div class="modal-header">
+<h5 class="modal-title">Property Details</h5>
+<button type="button" class="btn-close"
+data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body" id="propertyDetailsContent">
+<!-- Property details will load here -->
+</div>
+</div>
+</div>
+</div>
+
+<!-- BOOTSTRAP AND PROJECT SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<!-- ENHANCEMENTS: sticky nav, dark mode, WhatsApp, back-to-top, skeleton loading, scroll reveal -->
+<script src="features.js"></script>
+<script src="redesign.js"></script>
+<script src="enhancements.js"></script>
+
+<!-- THREE.JS 3D HOUSE ENGINE -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas = document.getElementById('hero3dCanvas');
+if (canvas) {
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(7, 5.2, 9);
+camera.lookAt(0, 1.2, 0);
+const renderer = new THREE.WebGLRenderer({
+canvas: canvas,
+alpha: true,
+antialias: true
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+const house = new THREE.Group();
+scene.add(house);
+const wallMaterial = new THREE.MeshStandardMaterial({ color: 0xf3eadb, roughness: 0.78 });
+const roofMaterial = new THREE.MeshStandardMaterial({ color: 0x174b3b, roughness: 0.55 });
+const darkMaterial = new THREE.MeshStandardMaterial({ color: 0x102f27, roughness: 0.6 });
+const glassMaterial = new THREE.MeshStandardMaterial({
+color: 0x8fc6d1,
+metalness: 0.35,
+roughness: 0.2,
+emissive: 0x173c43,
+emissiveIntensity: 0.25
+});
+const goldMaterial = new THREE.MeshStandardMaterial({
+color: 0xd9ad58,
+metalness: 0.45,
+roughness: 0.35
+});
+const whiteMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65 });
+function addBox(parent, width, height, depth, material, x, y, z) {
+const geometry = new THREE.BoxGeometry(width, height, depth);
+const mesh = new THREE.Mesh(geometry, material);
+mesh.position.set(x, y, z);
+mesh.castShadow = true;
+mesh.receiveShadow = true;
+parent.add(mesh);
+return mesh;
+}
+addBox(house, 5.1, 0.28, 4.2, darkMaterial, 0, 0.12, 0);
+addBox(house, 4.3, 2.45, 3.5, wallMaterial, 0, 1.48, 0);
+const roofFront = addBox(house, 4.9, 0.18, 2.1, roofMaterial, 0, 2.85, 0.73);
+roofFront.rotation.x = -0.43;
+const roofBack = addBox(house, 4.9, 0.18, 2.1, roofMaterial, 0, 2.85, -0.73);
+roofBack.rotation.x = 0.43;
+addBox(house, 5.0, 0.18, 0.2, goldMaterial, 0, 3.28, 0);
+addBox(house, 0.45, 1.0, 0.45, darkMaterial, 1.45, 3.15, -0.65);
+addBox(house, 0.58, 0.12, 0.58, goldMaterial, 1.45, 3.7, -0.65);
+addBox(house, 0.85, 1.65, 0.12, darkMaterial, 0, 0.99, 1.81);
+addBox(house, 0.98, 0.1, 0.15, goldMaterial, 0, 1.86, 1.83);
+const handle = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), goldMaterial);
+handle.position.set(0.27, 1.0, 1.91);
+house.add(handle);
+function addFrontWindow(x, y) {
+addBox(house, 0.95, 0.85, 0.12, darkMaterial, x, y, 1.81);
+addBox(house, 0.78, 0.68, 0.05, glassMaterial, x, y, 1.89);
+addBox(house, 0.055, 0.72, 0.06, whiteMaterial, x, y, 1.93);
+addBox(house, 0.82, 0.055, 0.06, whiteMaterial, x, y, 1.93);
+addBox(house, 1.05, 0.09, 0.16, goldMaterial, x, y + 0.48, 1.83);
+}
+addFrontWindow(-1.35, 1.65);
+addFrontWindow(1.35, 1.65);
+function addSideWindow(z, y) {
+addBox(house, 0.12, 0.8, 0.95, darkMaterial, 2.17, y, z);
+addBox(house, 0.05, 0.65, 0.78, glassMaterial, 2.24, y, z);
+}
+addSideWindow(-0.75, 1.65);
+addSideWindow(0.75, 1.65);
+addBox(house, 0.16, 1.75, 0.16, whiteMaterial, -0.65, 0.98, 2.0);
+addBox(house, 0.16, 1.75, 0.16, whiteMaterial, 0.65, 0.98, 2.0);
+addBox(house, 1.8, 0.15, 0.8, roofMaterial, 0, 1.94, 2.12);
+addBox(house, 1.7, 0.16, 0.5, whiteMaterial, 0, 0.25, 2.4);
+addBox(house, 1.4, 0.13, 0.35, goldMaterial, 0, 0.4, 2.12);
+const groundMaterial = new THREE.MeshStandardMaterial({ color: 0xd8e4d9, roughness: 0.9 });
+const ground = new THREE.Mesh(
+new THREE.CylinderGeometry(3.7, 3.7, 0.12, 64),
+groundMaterial
+);
+ground.position.y = -0.08;
+ground.receiveShadow = true;
+house.add(ground);
+const bushMaterial = new THREE.MeshStandardMaterial({ color: 0x477d5b, roughness: 0.9 });
+function addBush(x, z, size) {
+const bush = new THREE.Mesh(new THREE.SphereGeometry(size, 20, 20), bushMaterial);
+bush.position.set(x, size * 0.75, z);
+bush.castShadow = true;
+house.add(bush);
+}
+addBush(-2.6, 1.7, 0.42);
+addBush(-3.0, 1.3, 0.28);
+addBush(2.7, 1.6, 0.4);
+addBush(3.0, 1.2, 0.28);
+addBush(-2.7, -1.5, 0.35);
+addBush(2.8, -1.5, 0.35);
+const trunkMaterial = new THREE.MeshStandardMaterial({ color: 0x765036 });
+const leavesMaterial = new THREE.MeshStandardMaterial({ color: 0x286b49, roughness: 0.85 });
+function addTree(x, z, scale = 1) {
+const tree = new THREE.Group();
+const trunk = new THREE.Mesh(
+new THREE.CylinderGeometry(0.09 * scale, 0.13 * scale, 0.8 * scale, 12),
+trunkMaterial
+);
+trunk.position.y = 0.4 * scale;
+tree.add(trunk);
+const leaves = new THREE.Mesh(
+new THREE.SphereGeometry(0.48 * scale, 18, 18),
+leavesMaterial
+);
+leaves.position.y = 1.0 * scale;
+leaves.castShadow = true;
+tree.add(leaves);
+tree.position.set(x, 0, z);
+house.add(tree);
+}
+addTree(-3.0, -0.4, 0.85);
+addTree(3.0, -0.5, 0.9);
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+const sunlight = new THREE.DirectionalLight(0xffe5b5, 3.0);
+sunlight.position.set(5, 8, 6);
+sunlight.castShadow = true;
+sunlight.shadow.mapSize.width = 1024;
+sunlight.shadow.mapSize.height = 1024;
+scene.add(sunlight);
+const fillLight = new THREE.PointLight(0x75bfa0, 25, 18);
+fillLight.position.set(-5, 3, -3);
+scene.add(fillLight);
+const goldLight = new THREE.PointLight(0xffd58a, 18, 15);
+goldLight.position.set(4, 4, 4);
+scene.add(goldLight);
+const particleCount = 90;
+const particleGeometry = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount; i++) {
+particlePositions[i * 3] = (Math.random() - 0.5) * 10;
+particlePositions[i * 3 + 1] = Math.random() * 6;
+particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 7;
+}
+particleGeometry.setAttribute(
+'position',
+new THREE.BufferAttribute(particlePositions, 3)
+);
+const particleMaterial = new THREE.PointsMaterial({
+color: 0xd9ad58,
+size: 0.045,
+transparent: true,
+opacity: 0.65,
+sizeAttenuation: true
+});
+const particles = new THREE.Points(particleGeometry, particleMaterial);
+scene.add(particles);
+let targetRotationX = 0;
+let targetRotationY = 0;
+let currentRotationX = 0;
+let currentRotationY = 0;
+canvas.addEventListener('pointermove', event => {
+const rect = canvas.getBoundingClientRect();
+const x = (event.clientX - rect.left) / rect.width;
+const y = (event.clientY - rect.top) / rect.height;
+targetRotationY = (x - 0.5) * 0.55;
+targetRotationX = (0.5 - y) * 0.16;
+});
+canvas.addEventListener('pointerleave', () => {
+targetRotationY = 0;
+targetRotationX = 0;
+});
+function resizeRenderer() {
+const width = canvas.clientWidth;
+const height = canvas.clientHeight;
+if (!width || !height) return;
+camera.aspect = width / height;
+camera.updateProjectionMatrix();
+renderer.setSize(width, height, false);
+}
+const resizeObserver = new ResizeObserver(resizeRenderer);
+resizeObserver.observe(canvas);
+resizeRenderer();
+const clock = new THREE.Clock();
+function animate() {
+requestAnimationFrame(animate);
+const elapsed = clock.getElapsedTime();
+house.rotation.y += 0.0025;
+currentRotationY += (targetRotationY - currentRotationY) * 0.035;
+currentRotationX += (targetRotationX - currentRotationX) * 0.035;
+house.rotation.y += currentRotationY * 0.012;
+house.rotation.x = currentRotationX;
+house.position.y = Math.sin(elapsed * 1.1) * 0.09;
+particles.rotation.y = elapsed * 0.025;
+const positions = particleGeometry.attributes.position.array;
+for (let i = 0; i < particleCount; i++) {
+positions[i * 3 + 1] += 0.002;
+if (positions[i * 3 + 1] > 6) {
+positions[i * 3 + 1] = 0;
+}
+}
+particleGeometry.attributes.position.needsUpdate = true;
+goldLight.intensity = 17 + Math.sin(elapsed * 1.5) * 3;
+renderer.render(scene, camera);
+}
+animate();
+}
+</script>
+</body>
+</html>

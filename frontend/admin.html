@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberOmega | Admin Dashboard</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #123d30;
+            --green-dark: #0b2c22;
+            --green-mid: #1c5944;
+            --green-light: #e9f2ed;
+            --gold: #d6a84f;
+            --gold-light: #f8efd9;
+            --cream: #f6f7f3;
+            --white: #ffffff;
+            --text: #253a31;
+            --muted: #84928a;
+            --border: #e8ede9;
+            --shadow: 0 10px 30px rgba(18,61,48,.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        button, input, select, textarea { font-family: inherit; }
+
+        /* LOGIN */
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(214,168,79,.18), transparent 28%),
+                radial-gradient(circle at 90% 85%, rgba(18,61,48,.15), transparent 30%),
+                #f5f7f4;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(18,61,48,.12);
+            animation: appear .5s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-logo {
+            width: 66px;
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 20px;
+            background: var(--gold-light);
+            color: var(--green);
+            font-size: 30px;
+        }
+
+        .login-brand {
+            text-align: center;
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .login-brand span { color: var(--gold); }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin: 8px 0 30px;
+        }
+
+        .login-card .form-label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .login-card .form-control {
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fbfcfb;
+        }
+
+        .login-card .form-control:focus,
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(214,168,79,.13);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 11px;
+            background: var(--green);
+            color: white;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .login-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .login-btn:disabled { opacity: .7; }
+
+        .login-error {
+            display: none;
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            min-height: 100vh;
+            padding: 28px 16px;
+            background: linear-gradient(175deg, #174b3a, #0b2c22);
+            overflow-y: auto;
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 10px;
+            margin-bottom: 42px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: var(--gold);
+            color: var(--green-dark);
+            font-size: 21px;
+        }
+
+        .sidebar-label {
+            padding: 0 13px;
+            margin-bottom: 13px;
+            color: rgba(255,255,255,.42);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 11px;
+            color: rgba(255,255,255,.76);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .sidebar a i {
+            width: 20px;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,.10);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar a:first-of-type {
+            background: rgba(214,168,79,.18);
+            color: var(--gold);
+        }
+
+        .sidebar-bottom {
+            margin-top: 45px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 13px;
+            background: rgba(255,255,255,.06);
+            color: rgba(255,255,255,.65);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .sidebar-bottom strong {
+            display: block;
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        /* MAIN */
+
+        .main-content {
+            min-height: 100vh;
+            padding: 27px 32px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 21px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 18px rgba(18,61,48,.035);
+        }
+
+        .section-title {
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .topbar small { color: var(--muted); }
+
+        .admin-avatar {
+            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 18px;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome-banner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 225px;
+            padding: 35px 38px;
+            margin-bottom: 27px;
+            overflow: hidden;
+            border-radius: 19px;
+            background:
+                linear-gradient(90deg, rgba(8,39,29,.96) 0%, rgba(13,55,40,.91) 48%, rgba(13,55,40,.35) 100%),
+                url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85') center 48%/cover;
+            box-shadow: 0 13px 30px rgba(18,61,48,.12);
+        }
+
+        .welcome-banner::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: 10%;
+            top: -130px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+        }
+
+        .banner-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin-bottom: 13px;
+            border: 1px solid rgba(214,168,79,.45);
+            border-radius: 30px;
+            background: rgba(214,168,79,.13);
+            color: #f0ca7d;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .banner-content h2 {
+            margin: 0 0 10px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+        }
+
+        .banner-content p {
+            margin: 0;
+            color: rgba(255,255,255,.75);
+            font-size: 13px;
+        }
+
+        .banner-decoration {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            width: 100px;
+            height: 100px;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            border: 1px solid rgba(214,168,79,.55);
+            border-radius: 50%;
+            background: rgba(214,168,79,.12);
+            color: var(--gold);
+            font-size: 42px;
+        }
+
+        /* STAT CARDS */
+
+        .stat-card {
+            position: relative;
+            min-height: 145px;
+            padding: 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: white;
+            box-shadow: var(--shadow);
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(18,61,48,.10);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .stat-label {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            display: flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 19px;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: var(--gold-light);
+            color: #a87920;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: #edf0ff;
+            color: #5967b4;
+        }
+
+        .stat-number {
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-caption {
+            margin-top: 7px;
+            color: #9aa69f;
+            font-size: 11px;
+        }
+
+        .welcome-heading {
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .welcome-text {
+            margin-bottom: 19px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* CONTENT */
+
+        .content-card {
+            padding: 24px;
+            margin-bottom: 23px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .content-card h5 {
+            color: var(--green);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .content-card small { color: var(--muted); }
+
+        .card-heading-icon {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            border-radius: 11px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 17px;
+        }
+
+        /* BUTTONS */
+
+        .btn-primary-custom {
+            padding: 10px 17px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--green);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--green-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(18,61,48,.16);
+        }
+
+        .btn-gold {
+            border: 0;
+            border-radius: 7px;
+            background: var(--gold);
+            color: #30220b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-gold:hover {
+            background: #c6973d;
+            color: #211704;
+        }
+
+        .btn-danger {
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* TABLES */
+
+        .table-responsive { border-radius: 10px; }
+
+        .table {
+            margin-bottom: 0;
+            font-size: 12px;
+        }
+
+        .table th {
+            padding: 14px 13px;
+            border-color: var(--border);
+            background: #f1f5f2;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 14px 13px;
+            border-color: var(--border);
+            color: #53635a;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover { background: #f8fbf9; }
+
+        .status-active {
+            color: #16834a !important;
+            font-weight: 700;
+        }
+
+        /* FORMS */
+
+        .form-section {
+            padding: 22px !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 13px !important;
+            background: #f8faf8;
+        }
+
+        .form-label {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-control, .form-select {
+            padding: 11px 13px;
+            border: 1px solid #dfe8e2;
+            border-radius: 9px;
+            background: white;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 10px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .sidebar {
+                position: relative;
+                height: auto;
+                min-height: auto;
+                padding: 17px;
+            }
+
+            .brand { margin-bottom: 17px; }
+
+            .sidebar-label { display: none; }
+
+            .sidebar a {
+                display: inline-flex;
+                margin: 3px;
+                padding: 10px 12px;
+            }
+
+            .sidebar-bottom { display: none; }
+
+            .main-content { padding: 20px; }
+        }
+
+        @media (max-width: 767px) {
+            .main-content { padding: 14px; }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .topbar h4 { font-size: 16px; }
+
+            .welcome-banner {
+                min-height: 190px;
+                padding: 25px 22px;
+            }
+
+            .banner-content h2 { font-size: 23px; }
+
+            .banner-decoration {
+                width: 65px;
+                height: 65px;
+                margin-right: 0;
+                font-size: 28px;
+            }
+
+            .content-card { padding: 15px; }
+
+            .stat-card {
+                min-height: 130px;
+                padding: 17px;
+            }
+
+            .stat-number { font-size: 28px; }
+
+            .login-card { padding: 28px 22px; }
+        }
+
+        @media (max-width: 420px) {
+            .sidebar a {
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .sidebar a i { font-size: 14px; }
+
+            .topbar {
+                flex-direction: column;
+            }
+
+            .topbar .text-end {
+                text-align: left !important;
+            }
+
+            .banner-decoration { display: none; }
+        }
+    </style>
+
+    <!-- ENHANCEMENTS: must stay AFTER the <style> above -->
+    <link rel="stylesheet" href="admin-enhancements.css">
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+<div id="loginSection" class="login-page">
+    <div class="login-card">
+
+        <div class="login-logo">
+            <i class="bi bi-buildings-fill"></i>
+        </div>
+
+        <div class="login-brand">CyberOmega<span>.</span></div>
+
+        <p class="login-subtitle">Welcome back! Login to your admin dashboard.</p>
+
+        <form id="loginForm">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" id="loginUsername" class="form-control"
+                       placeholder="Enter admin username"
+                       autocomplete="username" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input type="password" id="loginPassword" class="form-control"
+                       placeholder="Enter admin password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginButton">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Login to Dashboard
+            </button>
+
+            <div id="loginError" class="login-error">
+                Invalid username or password.
+            </div>
+        </form>
+
+        <p class="text-center text-muted mt-4 mb-0" style="font-size:12px;">
+            © 2026 CyberOmega. All rights reserved.
+        </p>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" style="display:none;">
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-2 sidebar">
+
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="bi bi-buildings-fill"></i>
+                    </div>
+                    CyberOmega
+                </div>
+
+                <div class="sidebar-label">MAIN MENU</div>
+
+                <a href="#dashboard">
+                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+                </a>
+
+                <a href="#properties">
+                    <i class="bi bi-house-door-fill"></i> Property Ads
+                </a>
+
+                <a href="#areas">
+                    <i class="bi bi-geo-alt-fill"></i> Areas & Wards
+                </a>
+
+                <div class="sidebar-label mt-4">QUICK ACCESS</div>
+
+                <a href="index.html" target="_blank">
+                    <i class="bi bi-box-arrow-up-right"></i> View Website
+                </a>
+
+                <a href="#" onclick="logoutAdmin(); return false;">
+                    <i class="bi bi-box-arrow-left"></i> Logout
+                </a>
+
+                <div class="sidebar-bottom">
+                    <strong><i class="bi bi-shield-check me-1"></i> Admin Panel</strong>
+                    Secure property management
+                </div>
+
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-lg-10 main-content">
+
+                <div class="topbar">
+
+                    <div>
+                        <h4 class="section-title mb-1">Admin Dashboard</h4>
+                        <small>CyberOmega Properties Management</small>
+                    </div>
+
+                    <div class="text-end">
+                        <span class="admin-avatar">
+                            <i class="bi bi-person-fill"></i>
+                        </span>
+                        <strong id="loggedInUsername">Admin Panel</strong>
+                        <br>
+                        <button class="btn btn-sm btn-outline-danger mt-2"
+                                onclick="logoutAdmin()">
+                            <i class="bi bi-box-arrow-right me-1"></i> Logout
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- DASHBOARD -->
+                <section id="dashboard">
+
+                    <div class="welcome-banner">
+                        <div class="banner-content">
+                            <span class="banner-tag">
+                                <i class="bi bi-stars me-1"></i> Property Management
+                            </span>
+                            <h2>Welcome to CyberOmega Admin</h2>
+                            <p>Manage your property advertisements, locations and listings from one place.</p>
+                        </div>
+
+                        <div class="banner-decoration">
+                            <i class="bi bi-buildings"></i>
+                        </div>
+                    </div>
+
+                    <h4 class="welcome-heading">Dashboard Overview</h4>
+                    <p class="welcome-text">Here's what's happening with your property platform.</p>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-top">
+                                    <p class="stat-label">Total Properties</p>
+                                    <div class="stat-icon">
+                                        <i class="bi bi-houses-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-number" id="totalProperties">0</div>
+                                <div class="stat-caption">All property listings</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-top">
+                                    <p class="stat-label">Active Properties</p>
+                                    <div class="stat-icon">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-number" id="activeProperties">0</div>
+                                <div class="stat-caption">Currently active listings</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-top">
+                                    <p class="stat-label">Total Areas</p>
+                                    <div class="stat-icon">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-number" id="totalAreas">0</div>
+                                <div class="stat-caption">Available locations</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- PROPERTY MANAGEMENT -->
+                <section id="properties" class="content-card">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-3">
+
+                        <div class="d-flex align-items-center">
+                            <span class="card-heading-icon">
+                                <i class="bi bi-houses-fill"></i>
+                            </span>
+                            <div>
+                                <h5 class="mb-1">Property Advertisements</h5>
+                                <small>View and manage property listings</small>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary-custom" onclick="showPropertyForm()">
+                            <i class="bi bi-plus-lg me-1"></i> Add Property
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Property</th>
+                                    <th>Type</th>
+                                    <th>Price</th>
+                                    <th>Area / Ward</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="propertiesTable">
+                                <tr>
+                                    <td colspan="7" class="text-center">Loading properties...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <!-- PROPERTY FORM -->
+                    <div id="propertyFormSection"
+                         class="form-section border rounded p-3 mt-4"
+                         style="display:none;">
+
+                        <h5 class="section-title mb-3" id="propertyFormTitle">Add Property</h5>
+
+                        <form id="propertyForm">
+
+                            <input type="hidden" id="propertyId">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Property Title *</label>
+                                    <input type="text" id="propertyTitle" class="form-control" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Property Type *</label>
+                                    <select id="propertyType" class="form-select" required>
+                                        <option value="">Select Type</option>
+                                        <option value="House">Independent House</option>
+                                        <option value="Apartment">Apartment</option>
+                                        <option value="Plot">Open Plot</option>
+                                        <option value="Commercial">Commercial</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Price (₹) *</label>
+                                    <input type="number" id="propertyPrice" class="form-control" min="1" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Listing Type</label>
+                                    <select id="listingType" class="form-select">
+                                        <option value="For Sale">For Sale</option>
+                                        <option value="For Rent">For Rent</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Bedrooms</label>
+                                    <input type="number" id="bedrooms" class="form-control" min="0">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Area (Sq.ft)</label>
+                                    <input type="number" id="areaSqft" class="form-control" min="0">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Area / Ward *</label>
+                                    <select id="areaId" class="form-select" required>
+                                        <option value="">Select Area</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Image URL</label>
+                                    <input type="url" id="imageUrl" class="form-control">
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Description</label>
+                                    <textarea id="description" class="form-control" rows="3"></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom" id="propertySubmitBtn">
+                                        Save Property
+                                    </button>
+
+                                    <button type="button" class="btn btn-secondary" onclick="resetPropertyForm()">
+                                        Cancel
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </section>
+
+                <!-- AREA MANAGEMENT -->
+                <section id="areas" class="content-card">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-3">
+
+                        <div class="d-flex align-items-center">
+                            <span class="card-heading-icon">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </span>
+                            <div>
+                                <h5 class="mb-1">Areas & Wards</h5>
+                                <small>Manage property locations</small>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary-custom" onclick="showAreaForm()">
+                            <i class="bi bi-plus-lg me-1"></i> Add Area
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Area Name</th>
+                                    <th>Ward Number</th>
+                                    <th>City</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="areasTable">
+                                <tr>
+                                    <td colspan="6" class="text-center">Loading areas...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <!-- AREA FORM -->
+                    <div id="areaFormSection"
+                         class="form-section border rounded p-3 mt-4"
+                         style="display:none;">
+
+                        <h5 class="section-title mb-3" id="areaFormTitle">Add Area / Ward</h5>
+
+                        <form id="areaForm">
+
+                            <input type="hidden" id="areaEditId">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Area Name *</label>
+                                    <input type="text" id="areaName" class="form-control" required>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Ward Number *</label>
+                                    <input type="text" id="wardNumber" class="form-control" required>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">City *</label>
+                                    <input type="text" id="city" class="form-control" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom" id="areaSubmitBtn">
+                                        Save Area
+                                    </button>
+
+                                    <button type="button" class="btn btn-secondary" onclick="resetAreaForm()">
+                                        Cancel
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </section>
+
+                <footer>
+                    © 2026 CyberOmega. Admin Dashboard. All rights reserved.
+                </footer>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = "http://localhost:8080/api";
+    const AUTH_KEY = "cyberomegaAdminAuth";
+
+    let properties = [];
+    let areas = [];
+
+    // AUTHENTICATION
+
+    function getAuthHeader() {
+        const auth = sessionStorage.getItem(AUTH_KEY);
+        return auth ? "Basic " + auth : null;
+    }
+
+    function showLogin() {
+        document.getElementById("loginSection").style.display = "flex";
+        document.getElementById("adminDashboard").style.display = "none";
+    }
+
+    function showDashboard(username) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        document.getElementById("loggedInUsername").textContent = username;
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem(AUTH_KEY);
+
+        properties = [];
+        areas = [];
+
+        document.getElementById("loginForm").reset();
+        document.getElementById("loginError").style.display = "none";
+
+        showLogin();
+    }
+
+    // LOGIN FORM
+
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const username = document.getElementById("loginUsername").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const button = document.getElementById("loginButton");
+        const error = document.getElementById("loginError");
+
+        button.disabled = true;
+        button.textContent = "Checking...";
+        error.style.display = "none";
+
+        const encodedCredentials = btoa(
+            unescape(encodeURIComponent(username + ":" + password))
+        );
+
+        try {
+            const response = await fetch(`${API_URL}/admin/login`, {
+                method: "GET",
+                headers: {
+                    "Authorization": "Basic " + encodedCredentials
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Invalid username or password.");
+            }
+
+            const data = await response.json();
+
+            sessionStorage.setItem(AUTH_KEY, encodedCredentials);
+
+            showDashboard(data.username);
+
+            await loadDashboard();
+
+        } catch (error) {
+            sessionStorage.removeItem(AUTH_KEY);
+            errorElementMessage("Invalid username or password.");
+
+        } finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i> Login to Dashboard';
+        }
+    });
+
+    function errorElementMessage(message) {
+        const error = document.getElementById("loginError");
+        error.textContent = message;
+        error.style.display = "block";
+    }
+
+    // VERIFY EXISTING SESSION
+
+    async function verifyAdminSession() {
+        const auth = getAuthHeader();
+
+        if (!auth) {
+            showLogin();
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_URL}/admin/login`, {
+                method: "GET",
+                headers: {
+                    "Authorization": auth
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Session expired");
+            }
+
+            const data = await response.json();
+
+            showDashboard(data.username);
+
+            await loadDashboard();
+
+        } catch (error) {
+            sessionStorage.removeItem(AUTH_KEY);
+            showLogin();
+        }
+    }
+
+    // COMMON API REQUEST
+
+    async function apiRequest(url, options = {}) {
+        const headers = {
+            ...(options.headers || {})
+        };
+
+        const auth = getAuthHeader();
+
+        if (auth) {
+            headers["Authorization"] = auth;
+        }
+
+        const response = await fetch(url, {
+            ...options,
+            headers: headers
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            logoutAdmin();
+            throw new Error("Session expired or access denied. Please login again.");
+        }
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Request failed");
+        }
+
+        if (response.status === 204) {
+            return null;
+        }
+
+        const text = await response.text();
+        return text ? JSON.parse(text) : null;
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    function formatPrice(price) {
+        return "₹" + Number(price || 0).toLocaleString("en-IN");
+    }
+
+    // LOAD PROPERTIES
+
+    async function loadProperties() {
+        try {
+            properties = await apiRequest(`${API_URL}/properties`) || [];
+
+            document.getElementById("totalProperties").textContent =
+                properties.length;
+
+            document.getElementById("activeProperties").textContent =
+                properties.filter(p => p.status === "ACTIVE").length;
+
+            const table = document.getElementById("propertiesTable");
+
+            if (properties.length === 0) {
+                table.innerHTML =
+                    `<tr><td colspan="7" class="text-center">No properties found</td></tr>`;
+                return;
+            }
+
+            table.innerHTML = properties.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><strong>${escapeHtml(p.title)}</strong></td>
+                    <td>${escapeHtml(p.propertyType)}</td>
+                    <td>${formatPrice(p.price)}</td>
+                    <td>
+                        ${escapeHtml(p.area?.areaName || "-")}
+                        /
+                        ${escapeHtml(p.area?.wardNumber || "-")}
+                    </td>
+                    <td class="status-active">
+                        ${escapeHtml(p.status || "ACTIVE")}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-gold"
+                                onclick="editProperty(${p.id})">
+                            <i class="bi bi-pencil-square me-1"></i> Edit
+                        </button>
+
+                        <button class="btn btn-sm btn-danger"
+                                onclick="deleteProperty(${p.id})">
+                            <i class="bi bi-trash me-1"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+
+        } catch (error) {
+            console.error(error);
+
+            if (getAuthHeader()) {
+                document.getElementById("propertiesTable").innerHTML =
+                    `<tr><td colspan="7" class="text-danger text-center">Unable to load properties. Check backend.</td></tr>`;
+            }
+        }
+    }
+
+    // LOAD AREAS
+
+    async function loadAreas() {
+        try {
+            areas = await apiRequest(`${API_URL}/areas`) || [];
+
+            document.getElementById("totalAreas").textContent =
+                areas.filter(a => a.active !== false).length;
+
+            const table = document.getElementById("areasTable");
+
+            if (areas.length === 0) {
+                table.innerHTML =
+                    `<tr><td colspan="6" class="text-center">No areas found</td></tr>`;
+            } else {
+                table.innerHTML = areas.map(a => `
+                    <tr>
+                        <td>${a.id}</td>
+                        <td><strong>${escapeHtml(a.areaName)}</strong></td>
+                        <td>${escapeHtml(a.wardNumber)}</td>
+                        <td>${escapeHtml(a.city)}</td>
+                        <td class="${a.active === false ? 'text-danger' : 'status-active'}">
+                            ${a.active === false ? "Inactive" : "Active"}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-gold"
+                                    onclick="editArea(${a.id})">
+                                <i class="bi bi-pencil-square me-1"></i> Edit
+                            </button>
+
+                            <button class="btn btn-sm btn-danger"
+                                    onclick="deleteArea(${a.id})">
+                                <i class="bi bi-trash me-1"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            const select = document.getElementById("areaId");
+            const selectedValue = select.value;
+
+            select.innerHTML = `<option value="">Select Area</option>`;
+
+            areas.filter(a => a.active !== false).forEach(a => {
+                select.innerHTML += `
+                    <option value="${a.id}">
+                        ${escapeHtml(a.areaName)} - ${escapeHtml(a.wardNumber)}
+                    </option>
+                `;
+            });
+
+            if (selectedValue) {
+                select.value = selectedValue;
+            }
+
+        } catch (error) {
+            console.error(error);
+
+            document.getElementById("areasTable").innerHTML =
+                `<tr><td colspan="6" class="text-danger text-center">Unable to load areas. Check backend.</td></tr>`;
+        }
+    }
+
+    // PROPERTY FORM
+
+    function showPropertyForm() {
+        resetPropertyForm();
+
+        document.getElementById("propertyFormSection").style.display = "block";
+
+        document.getElementById("propertyFormSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function resetPropertyForm() {
+        document.getElementById("propertyForm").reset();
+        document.getElementById("propertyId").value = "";
+        document.getElementById("propertyFormTitle").textContent = "Add Property";
+        document.getElementById("propertySubmitBtn").textContent = "Save Property";
+        document.getElementById("propertyFormSection").style.display = "none";
+    }
+
+    async function editProperty(id) {
+        const p = properties.find(item => item.id === id);
+
+        if (!p) return;
+
+        document.getElementById("propertyId").value = p.id;
+        document.getElementById("propertyTitle").value = p.title || "";
+        document.getElementById("propertyType").value = p.propertyType || "";
+        document.getElementById("propertyPrice").value = p.price || "";
+        document.getElementById("listingType").value = p.listingType || "For Sale";
+        document.getElementById("bedrooms").value = p.bedrooms ?? "";
+        document.getElementById("areaSqft").value = p.areaSqft ?? "";
+        document.getElementById("areaId").value = p.area?.id || "";
+        document.getElementById("imageUrl").value = p.imageUrl || "";
+        document.getElementById("description").value = p.description || "";
+
+        document.getElementById("propertyFormTitle").textContent = "Edit Property";
+        document.getElementById("propertySubmitBtn").textContent = "Update Property";
+        document.getElementById("propertyFormSection").style.display = "block";
+
+        document.getElementById("propertyFormSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    document.getElementById("propertyForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("propertyId").value;
+        const areaId = document.getElementById("areaId").value;
+
+        if (!areaId) {
+            alert("Please select an area.");
+            return;
+        }
+
+        const property = {
+            title: document.getElementById("propertyTitle").value.trim(),
+            propertyType: document.getElementById("propertyType").value,
+            price: Number(document.getElementById("propertyPrice").value),
+            listingType: document.getElementById("listingType").value,
+            bedrooms: Number(document.getElementById("bedrooms").value) || null,
+            areaSqft: Number(document.getElementById("areaSqft").value) || null,
+            imageUrl: document.getElementById("imageUrl").value.trim(),
+            description: document.getElementById("description").value.trim(),
+            area: { id: Number(areaId) },
+            status: "ACTIVE"
+        };
+
+        const button = document.getElementById("propertySubmitBtn");
+        button.disabled = true;
+
+        try {
+            await apiRequest(
+                id ? `${API_URL}/properties/${id}` : `${API_URL}/properties`,
+                {
+                    method: id ? "PUT" : "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(property)
+                }
+            );
+
+            alert(id ? "Property updated successfully!" : "Property added successfully!");
+
+            resetPropertyForm();
+            await loadProperties();
+
+        } catch (error) {
+            alert("Unable to save property: " + error.message);
+
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    async function deleteProperty(id) {
+        if (!confirm("Are you sure you want to permanently delete this property?")) {
+            return;
+        }
+
+        try {
+            await apiRequest(`${API_URL}/properties/${id}`, {
+                method: "DELETE"
+            });
+
+            alert("Property deleted successfully!");
+            await loadProperties();
+
+        } catch (error) {
+            alert("Unable to delete property: " + error.message);
+        }
+    }
+
+    // AREA FORM
+
+    function showAreaForm() {
+        resetAreaForm();
+
+        document.getElementById("areaFormSection").style.display = "block";
+
+        document.getElementById("areaFormSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function resetAreaForm() {
+        document.getElementById("areaForm").reset();
+        document.getElementById("areaEditId").value = "";
+        document.getElementById("areaFormTitle").textContent = "Add Area / Ward";
+        document.getElementById("areaSubmitBtn").textContent = "Save Area";
+        document.getElementById("areaFormSection").style.display = "none";
+    }
+
+    // EDIT AREA
+
+    function editArea(id) {
+        const area = areas.find(a => a.id === id);
+
+        if (!area) return;
+
+        document.getElementById("areaEditId").value = area.id;
+        document.getElementById("areaName").value = area.areaName || "";
+        document.getElementById("wardNumber").value = area.wardNumber || "";
+        document.getElementById("city").value = area.city || "";
+
+        document.getElementById("areaFormTitle").textContent = "Edit Area / Ward";
+        document.getElementById("areaSubmitBtn").textContent = "Update Area";
+        document.getElementById("areaFormSection").style.display = "block";
+
+        document.getElementById("areaFormSection").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // ADD / UPDATE AREA
+
+    document.getElementById("areaForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("areaEditId").value;
+
+        const area = {
+            areaName: document.getElementById("areaName").value.trim(),
+            wardNumber: document.getElementById("wardNumber").value.trim(),
+            city: document.getElementById("city").value.trim(),
+            active: true
+        };
+
+        const button = document.getElementById("areaSubmitBtn");
+        button.disabled = true;
+
+        try {
+            await apiRequest(
+                id ? `${API_URL}/areas/${id}` : `${API_URL}/areas`,
+                {
+                    method: id ? "PUT" : "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(area)
+                }
+            );
+
+            alert(id ? "Area updated successfully!" : "Area added successfully!");
+
+            resetAreaForm();
+            await loadAreas();
+
+        } catch (error) {
+            alert("Unable to save area: " + error.message);
+
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    // DELETE AREA
+
+    async function deleteArea(id) {
+        const area = areas.find(a => a.id === id);
+
+        if (!area) return;
+
+        if (!confirm(
+            `Are you sure you want to delete ${area.areaName} - ${area.wardNumber}?`
+        )) {
+            return;
+        }
+
+        try {
+            await apiRequest(`${API_URL}/areas/${id}`, {
+                method: "DELETE"
+            });
+
+            alert("Area deleted successfully!");
+            await loadAreas();
+
+        } catch (error) {
+            alert(
+                "Unable to delete this area. It may be linked to existing properties.\n\n" +
+                error.message
+            );
+        }
+    }
+
+    // INITIAL LOAD
+
+    async function loadDashboard() {
+        await loadAreas();
+        await loadProperties();
+    }
+
+    // CHECK LOGIN WHEN PAGE OPENS
+
+    verifyAdminSession();
+</script>
+
+<!-- ENHANCEMENTS: mobile sidebar, status badges, mobile table cards, password toggle -->
+<script src="admin-enhancements.js"></script>
+
+</body>
+</html>
