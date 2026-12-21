@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Property Details | CyberOmega Properties</title>
+
+    <meta name="description" content="Explore property details, prices and locations in Sindhanur with CyberOmega Properties.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://cyberomega-properties.netlify.app/property.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CyberOmega Properties">
+    <meta property="og:title" content="Property Details | CyberOmega Properties">
+    <meta property="og:description" content="Explore properties in Sindhanur with CyberOmega Properties.">
+    <meta property="og:url" content="https://cyberomega-properties.netlify.app/property.html">
+    <meta property="og:image" content="https://placehold.co/900x500?text=CyberOmega+Properties">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Property Details | CyberOmega Properties">
+    <meta name="twitter:description" content="Explore properties in Sindhanur with CyberOmega Properties.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8faf9;
+            color: #174b3a;
+        }
+
+        .property-page-header {
+            background: #174b3a;
+            padding: 22px 0;
+        }
+
+        .property-page-header .brand {
+            color: #ffffff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 27px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .property-page-header .brand span {
+            color: #d6a84f;
+        }
+
+        .back-home {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            color: #d6a84f;
+        }
+
+        .property-main {
+            padding: 55px 0 75px;
+            min-height: 70vh;
+        }
+
+        .property-detail-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .property-main-image {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            display: block;
+            background: #e9eeeb;
+        }
+
+        .property-content {
+            padding: 35px;
+        }
+
+        .property-status {
+            display: inline-block;
+            background: #e7f3ed;
+            color: #174b3a;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .property-heading {
+            font-family: 'Oswald', sans-serif;
+            font-size: 34px;
+            font-weight: 600;
+            color: #174b3a;
+            margin-bottom: 12px;
+        }
+
+        .property-price {
+            color: #b58a36;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .property-location {
+            color: #6c757d;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .property-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0 35px;
+        }
+
+        .property-info-item {
+            background: #f5f8f6;
+            border: 1px solid #e5ece7;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .property-info-item small {
+            display: block;
+            color: #777;
+            margin-bottom: 7px;
+        }
+
+        .property-info-item strong {
+            color: #174b3a;
+            font-size: 16px;
+        }
+
+        .section-heading {
+            font-family: 'Oswald', sans-serif;
+            font-size: 23px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #174b3a;
+        }
+
+        .property-description {
+            color: #555;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .contact-property-btn {
+            display: inline-block;
+            background: #174b3a;
+            color: #ffffff;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .contact-property-btn:hover {
+            background: #d6a84f;
+            color: #174b3a;
+        }
+
+        .property-footer {
+            background: #174b3a;
+            color: #ffffff;
+            text-align: center;
+            padding: 22px 10px;
+        }
+
+        .property-footer span {
+            color: #d6a84f;
+        }
+
+        .loading-box {
+            text-align: center;
+            padding: 100px 15px;
+        }
+
+        .error-box {
+            text-align: center;
+            padding: 80px 20px;
+            background: #ffffff;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .property-main {
+                padding: 30px 0 45px;
+            }
+
+            .property-main-image {
+                height: 280px;
+            }
+
+            .property-content {
+                padding: 22px;
+            }
+
+            .property-heading {
+                font-size: 27px;
+            }
+
+            .property-price {
+                font-size: 24px;
+            }
+
+            .property-info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .property-info-item {
+                padding: 13px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .property-info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="property-page-header">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <a href="index.html" class="brand">
+                CYBEROMEGA <span>PROPERTIES</span>
+            </a>
+
+            <a href="index.html" class="back-home">
+                <i class="bi bi-arrow-left me-2"></i>Back to Home
+            </a>
+        </div>
+    </header>
+
+    <main class="property-main">
+        <div class="container">
+
+            <div id="loadingBox" class="loading-box">
+                <div class="spinner-border" style="color:#174b3a;" role="status"></div>
+                <h5 class="mt-3">Loading Property Details...</h5>
+            </div>
+
+            <div id="errorBox" class="error-box d-none">
+                <i class="bi bi-house-x display-3 text-muted"></i>
+                <h3 class="mt-3">Property Not Found</h3>
+                <p class="text-muted">
+                    This property may have been removed or is currently unavailable.
+                </p>
+                <a href="index.html" class="contact-property-btn">
+                    Back to Home
+                </a>
+            </div>
+
+            <article id="propertyContainer" class="property-detail-card d-none">
+
+                <img
+                    id="propertyImage"
+                    class="property-main-image"
+                    src="https://placehold.co/900x500?text=Property"
+                    alt="Property image"
+                >
+
+                <div class="property-content">
+
+                    <span id="propertyStatus" class="property-status">
+                        For Sale
+                    </span>
+
+                    <h1 id="propertyTitle" class="property-heading">
+                        Property Title
+                    </h1>
+
+                    <div id="propertyPrice" class="property-price"></div>
+
+                    <p id="propertyLocation" class="property-location">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Location
+                    </p>
+
+                    <hr>
+
+                    <h2 class="section-heading">Property Information</h2>
+
+                    <div class="property-info-grid">
+
+                        <div class="property-info-item">
+                            <small>Property Type</small>
+                            <strong id="propertyType">-</strong>
+                        </div>
+
+                        <div class="property-info-item">
+                            <small>Bedrooms</small>
+                            <strong id="propertyBedrooms">-</strong>
+                        </div>
+
+                        <div class="property-info-item">
+                            <small>Built-up Area</small>
+                            <strong id="propertyAreaSqft">-</strong>
+                        </div>
+
+                        <div class="property-info-item">
+                            <small>Listing Type</small>
+                            <strong id="propertyListingType">-</strong>
+                        </div>
+
+                        <div class="property-info-item">
+                            <small>Area</small>
+                            <strong id="propertyAreaName">-</strong>
+                        </div>
+
+                        <div class="property-info-item">
+                            <small>Ward</small>
+                            <strong id="propertyWard">-</strong>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h2 class="section-heading">Property Description</h2>
+
+                    <p id="propertyDescription" class="property-description">
+                        No description available.
+                    </p>
+
+                    <a href="index.html#contact" class="contact-property-btn">
+                        <i class="bi bi-telephone-fill me-2"></i>
+                        Contact Us
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="property-footer">
+        <p class="mb-0">
+            © <span id="currentYear"></span>
+            CyberOmega <span>Properties</span>. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        const API_URL = "https://cyberomega-ads-backend-production.up.railway.app/api";
+
+        const SITE_URL = "https://cyberomega-properties.netlify.app/";
+
+        function formatPrice(price) {
+            const amount = Number(price) || 0;
+
+            if (amount >= 10000000) {
+                return "₹" + (amount / 10000000).toFixed(2) + " Cr";
+            }
+
+            if (amount >= 100000) {
+                return "₹" + (amount / 100000).toFixed(2) + " L";
+            }
+
+            return "₹" + amount.toLocaleString("en-IN");
+        }
+
+        function setText(id, value) {
+            document.getElementById(id).textContent = value;
+        }
+
+        function showError(message) {
+            document.getElementById("loadingBox").classList.add("d-none");
+            document.getElementById("propertyContainer").classList.add("d-none");
+
+            const errorBox = document.getElementById("errorBox");
+            errorBox.classList.remove("d-none");
+
+            if (message) {
+                errorBox.querySelector("p").textContent = message;
+            }
+        }
+
+        function updateMeta(name, content) {
+            let element = document.querySelector(`meta[name="${name}"]`);
+
+            if (!element) {
+                element = document.createElement("meta");
+                element.setAttribute("name", name);
+                document.head.appendChild(element);
+            }
+
+            element.setAttribute("content", content);
+        }
+
+        function updatePropertySEO(property) {
+            const area = property.area || {};
+
+            const title = property.title || "Property";
+            const location = [
+                area.areaName,
+                area.wardNumber,
+                area.city || "Sindhanur"
+            ].filter(Boolean).join(", ");
+
+            const description = (
+                `${title} - ${property.propertyType || "Property"} ` +
+                `${property.listingType || "For Sale"} in ${location}. ` +
+                `Price: ${formatPrice(property.price)}. ` +
+                `Explore property details with CyberOmega Properties.`
+            ).slice(0, 300);
+
+            const pageURL = SITE_URL + "property.html?id=" + encodeURIComponent(property.id);
+
+            document.title = `${title} in ${location} | CyberOmega Properties`;
+
+            updateMeta("description", description);
+
+            const canonical = document.querySelector('link[rel="canonical"]');
+            canonical.href = pageURL;
+
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            const ogDescription = document.querySelector('meta[property="og:description"]');
+            const ogURL = document.querySelector('meta[property="og:url"]');
+            const ogImage = document.querySelector('meta[property="og:image"]');
+
+            ogTitle.setAttribute("content", document.title);
+            ogDescription.setAttribute("content", description);
+            ogURL.setAttribute("content", pageURL);
+            ogImage.setAttribute("content", property.imageUrl || SITE_URL + "property.html");
+
+            updateMeta("twitter:title", document.title);
+            updateMeta("twitter:description", description);
+
+            const existingSchema = document.getElementById("propertySchema");
+
+            if (existingSchema) {
+                existingSchema.remove();
+            }
+
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": document.title,
+                "description": description,
+                "url": pageURL,
+                "mainEntity": {
+                    "@type": "Offer",
+                    "name": title,
+                    "price": Number(property.price) || 0,
+                    "priceCurrency": "INR",
+                    "availability": "https://schema.org/InStock",
+                    "itemOffered": {
+                        "@type": "Accommodation",
+                        "name": title,
+                        "description": property.description || description,
+                        "image": property.imageUrl || undefined,
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": area.city || "Sindhanur",
+                            "addressRegion": "Karnataka",
+                            "addressCountry": "IN"
+                        }
+                    }
+                }
+            };
+
+            const schemaScript = document.createElement("script");
+            schemaScript.type = "application/ld+json";
+            schemaScript.id = "propertySchema";
+            schemaScript.textContent = JSON.stringify(schema);
+
+            document.head.appendChild(schemaScript);
+        }
+
+        function displayProperty(property) {
+            const area = property.area || {};
+
+            const image = property.imageUrl ||
+                "https://placehold.co/900x500?text=Property";
+
+            const location = [
+                area.areaName,
+                area.wardNumber,
+                area.city || "Sindhanur"
+            ].filter(Boolean).join(", ");
+
+            const imageElement = document.getElementById("propertyImage");
+
+            imageElement.src = image;
+            imageElement.alt = property.title || "Property in Sindhanur";
+
+            imageElement.onerror = function () {
+                this.onerror = null;
+                this.src = "https://placehold.co/900x500?text=Property";
+            };
+
+            setText("propertyTitle", property.title || "Property");
+            setText("propertyPrice", formatPrice(property.price));
+            setText("propertyStatus", property.listingType || "For Sale");
+
+            setText("propertyLocation", "📍 " + location);
+
+            setText("propertyType", property.propertyType || "Not specified");
+
+            setText(
+                "propertyBedrooms",
+                property.bedrooms ? property.bedrooms + " BHK" : "Not specified"
+            );
+
+            setText(
+                "propertyAreaSqft",
+                property.areaSqft ? property.areaSqft + " Sq.ft" : "Not specified"
+            );
+
+            setText("propertyListingType", property.listingType || "Not specified");
+            setText("propertyAreaName", area.areaName || "Not specified");
+            setText("propertyWard", area.wardNumber || "Not specified");
+
+            setText(
+                "propertyDescription",
+                property.description || "No description available."
+            );
+
+            updatePropertySEO(property);
+
+            document.getElementById("loadingBox").classList.add("d-none");
+            document.getElementById("errorBox").classList.add("d-none");
+            document.getElementById("propertyContainer").classList.remove("d-none");
+        }
+
+        async function loadProperty() {
+            const params = new URLSearchParams(window.location.search);
+            const propertyId = params.get("id");
+
+            if (!propertyId || !/^\d+$/.test(propertyId)) {
+                showError("Invalid property link. Please return to the homepage.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/properties`);
+
+                if (!response.ok) {
+                    throw new Error("Unable to connect to the property server.");
+                }
+
+                const properties = await response.json();
+
+                const property = properties.find(
+                    item => Number(item.id) === Number(propertyId)
+                );
+
+                if (!property) {
+                    showError("This property is not available right now.");
+                    return;
+                }
+
+                displayProperty(property);
+
+            } catch (error) {
+                console.error("Property Details Error:", error);
+
+                showError(
+                    "Unable to load property details. Please try again later."
+                );
+            }
+        }
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        document.addEventListener("DOMContentLoaded", loadProperty);
+    </script>
+
+</body>
+</html>

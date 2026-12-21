@@ -1,3 +1,4 @@
+
 const API_URL = "https://cyberomega-ads-backend-production.up.railway.app/api";
 
 let properties = [];
@@ -193,12 +194,12 @@ function selectPropertyType(type) {
 }
 
 function viewProperty(id) {
-    const property =
-        properties.find(item => Number(item.id) === Number(id)) ||
-        featuredProperties.find(item => Number(item.id) === Number(id));
+    if (!id || !Number.isFinite(Number(id))) return;
 
-    if (!property) return;
+    window.location.href = `property.html?id=${encodeURIComponent(id)}`;
+}
 
+function showPropertyModal(property) {
     const area = property.area || {};
     const title = escapeHTML(property.title);
     const imageUrl = escapeHTML(property.imageUrl || "https://placehold.co/900x500?text=Property");
@@ -423,12 +424,14 @@ if (propertyForm) propertyForm.addEventListener("submit", submitProperty);
 
 window.viewProperty = viewProperty;
 window.selectPropertyType = selectPropertyType;
+window.showPropertyModal = showPropertyModal;
 
 document.addEventListener("DOMContentLoaded", async () => {
     const yearElement = document.getElementById("currentYear");
     if (yearElement) yearElement.textContent = new Date().getFullYear();
 
     await loadAreaData();
+
     await Promise.all([
         loadProperties(),
         loadFeaturedProperties()
